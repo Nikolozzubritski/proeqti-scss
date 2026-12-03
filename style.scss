@@ -1,0 +1,81 @@
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+body {
+font-family: Arial, sans-serif;
+}
+
+.container {
+display: flex;
+justify-content: center;
+align-items: center;
+gap: 15px;
+min-height: 100vh;
+ flex-wrap: wrap;
+}
+
+@mixin button-style($type) {
+ padding: 12px 24px;
+border-radius: 8px;
+border: none;
+cursor: pointer;
+
+@if $type == primary {
+ background-color: blue;
+color: white;
+  }
+
+ @else if $type == success {
+ background-color: green;
+color: white;
+    }
+
+ @else if $type == danger {
+background-color: red;
+color: white;
+    }
+
+  @else if $type == warning {
+ background-color: orange;
+color: black;
+    }
+
+    @else if $type == info {
+background-color: skyblue;
+ color: white;
+    }
+
+    @else {
+background-color: gray;
+ color: black;
+    }
+}
+
+
+
+.primary-btn {
+ @include button-style(primary);
+}
+
+.success-btn {
+ @include button-style(success);
+}
+
+.danger-btn {
+@include button-style(danger);
+}
+
+.warning-btn {
+ @include button-style(warning);
+}
+
+.info-btn {
+ @include button-style(info);
+}
+
+.default-btn {
+ @include button-style(default);
+}
